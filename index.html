@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERN Full Stack</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-[#080e1b] text-white min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="flex justify-between items-center px-6 md:px-12 py-6 border-b border-gray-800">
+
+        <h1 class="text-2xl font-bold">
+            <span class="text-lime-400">M</span>ERN
+            <span class="text-gray-400 text-sm">/ TASKS</span>
+        </h1>
+
+        <div class="hidden md:flex gap-8 text-gray-400">
+            <a href="#" class="hover:text-lime-400">Home</a>
+            <a href="#tasks" class="hover:text-lime-400">My Tasks</a>
+            <a href="#about" class="hover:text-lime-400">About</a>
+        </div>
+
+        <a href="#tasks"
+           class="bg-lime-400 text-black font-semibold px-5 py-2 rounded-full hover:bg-lime-300">
+            Explore →
+        </a>
+
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="max-w-7xl mx-auto px-6 md:px-12 py-16">
+
+        <section class="grid md:grid-cols-2 gap-12 items-center">
+
+            <div>
+                <p class="text-lime-400 uppercase tracking-[4px] text-sm mb-5">
+                    Full Stack Development
+                </p>
+
+                <h2 class="text-5xl md:text-7xl font-bold leading-tight">
+                    Build.
+                    <span class="text-lime-400">Learn.</span>
+                    <br>
+                    Create.
+                </h2>
+
+                <p class="text-gray-400 mt-6 text-lg max-w-lg">
+                    My journey into backend development and MERN
+                    stack projects. Learn, practice and build
+                    something amazing.
+                </p>
+
+                <a href="#tasks"
+                   class="inline-block mt-8 bg-lime-400 text-black font-bold px-8 py-4 rounded-xl hover:bg-lime-300 transition">
+                    Explore My Tasks →
+                </a>
+            </div>
+
+            <!-- Code Box -->
+            <div class="bg-[#111a2b] border border-gray-800 rounded-3xl p-8 shadow-2xl">
+
+                <div class="flex gap-2 mb-8">
+                    <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-green-400"></span>
+                </div>
+
+                <p class="text-gray-500 mb-4">developer.js</p>
+
+                <div class="font-mono text-sm md:text-base leading-8">
+                    <p><span class="text-purple-400">const</span> developer = {</p>
+                    <p class="pl-6">name: <span class="text-lime-400">"Riswana"</span>,</p>
+                    <p class="pl-6">role: <span class="text-lime-400">"Full Stack Developer"</span>,</p>
+                    <p class="pl-6">skills: [</p>
+                    <p class="pl-12 text-cyan-400">"Node.js", "Express",</p>
+                    <p class="pl-12 text-cyan-400">"MongoDB", "React"</p>
+                    <p class="pl-6">],</p>
+                    <p class="pl-6">learning: <span class="text-lime-400">true</span></p>
+                    <p>};</p>
+                </div>
+
+                <div class="mt-8 border-t border-gray-800 pt-5">
+                    <p class="text-lime-400 text-sm">● Available for learning</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Tasks Section -->
+        <section id="tasks" class="mt-28">
+
+            <div class="flex flex-col md:flex-row justify-between md:items-end mb-10 gap-4">
+
+                <div>
+                    <p class="text-lime-400 text-sm uppercase tracking-widest">
+                        What I'm learning
+                    </p>
+
+                    <h2 class="text-4xl font-bold mt-3">
+                        My <span class="text-lime-400">Tasks</span>
+                    </h2>
+                </div>
+
+                <p class="text-gray-400">
+                    Explore my development journey
+                </p>
+
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Node.js -->
+                <a href="Node/index.html"
+                   class="group bg-[#111a2b] border border-gray-800 p-7 rounded-2xl hover:border-green-400 hover:-translate-y-2 transition">
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-4xl">🟢</span>
+                        <span class="text-gray-500 group-hover:text-green-400">↗</span>
+                    </div>
+
+                    <h3 class="text-2xl font-bold mt-6">Node.js</h3>
+
+                    <p class="text-gray-400 mt-2">
+                        Server-side JavaScript development.
+                    </p>
+
+                    <p class="text-green-400 mt-6 text-sm">
+                        Explore Tasks →
+                    </p>
+                </a>
+
+                <!-- Express -->
+                <a href="Express/index.html"
+                   class="group bg-[#111a2b] border border-gray-800 p-7 rounded-2xl hover:border-gray-400 hover:-translate-y-2 transition">
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-4xl">🚀</span>
+                        <span class="text-gray-500 group-hover:text-white">↗</span>
+                    </div>
+
+                    <h3 class="text-2xl font-bold mt-6">Express.js</h3>
+
+                    <p class="text-gray-400 mt-2">
+                        Build fast and efficient backend APIs.
+                    </p>
+
+                    <p class="text-gray-400 mt-6 text-sm">
+                        Explore Tasks →
+                    </p>
+                </a>
+
+                <!-- MongoDB -->
+                <a href="MongoDB/index.html"
+                   class="group bg-[#111a2b] border border-gray-800 p-7 rounded-2xl hover:border-green-400 hover:-translate-y-2 transition">
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-4xl">🍃</span>
+                        <span class="text-gray-500 group-hover:text-green-400">↗</span>
+                    </div>
+
+                    <h3 class="text-2xl font-bold mt-6">MongoDB</h3>
+
+                    <p class="text-gray-400 mt-2">
+                        Database management and CRUD operations.
+                    </p>
+
+                    <p class="text-green-400 mt-6 text-sm">
+                        Explore Tasks →
+                    </p>
+                </a>
+
+                <!-- Backend -->
+                <a href="Backend/index.html"
+                   class="group bg-[#111a2b] border border-gray-800 p-7 rounded-2xl hover:border-blue-400 hover:-translate-y-2 transition">
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-4xl">⚙️</span>
+                        <span class="text-gray-500 group-hover:text-blue-400">↗</span>
+                    </div>
+
+                    <h3 class="text-2xl font-bold mt-6">Backend</h3>
+
+                    <p class="text-gray-400 mt-2">
+                        Backend logic, authentication and servers.
+                    </p>
+
+                    <p class="text-blue-400 mt-6 text-sm">
+                        Explore Tasks →
+                    </p>
+                </a>
+
+                <!-- REST API -->
+                <a href="API/index.html"
+                   class="group bg-[#111a2b] border border-gray-800 p-7 rounded-2xl hover:border-purple-400 hover:-translate-y-2 transition">
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-4xl">🔗</span>
+                        <span class="text-gray-500 group-hover:text-purple-400">↗</span>
+                    </div>
+
+                    <h3 class="text-2xl font-bold mt-6">REST API</h3>
+
+                    <p class="text-gray-400 mt-2">
+                        Create and test RESTful API endpoints.
+                    </p>
+
+                    <p class="text-purple-400 mt-6 text-sm">
+                        Explore Tasks →
+                    </p>
+                </a>
+
+                <!-- MERN -->
+                <a href="MERN/index.html"
+                   class="group bg-[#111a2b] border border-gray-800 p-7 rounded-2xl hover:border-lime-400 hover:-translate-y-2 transition">
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-4xl">💻</span>
+                        <span class="text-gray-500 group-hover:text-lime-400">↗</span>
+                    </div>
+
+                    <h3 class="text-2xl font-bold mt-6">MERN Stack</h3>
+
+                    <p class="text-gray-400 mt-2">
+                        Complete full stack application projects.
+                    </p>
+
+                    <p class="text-lime-400 mt-6 text-sm">
+                        Explore Tasks →
+                    </p>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="about" class="border-t border-gray-800 mt-20 py-8 text-center">
+
+        <h3 class="text-xl font-bold">
+            <span class="text-lime-400">MERN</span> Full Stack
+        </h3>
+
+        <p class="text-gray-500 mt-3 text-sm">
+            Learning today. Building tomorrow.
+        </p>
+
+        <p class="text-gray-600 text-sm mt-5">
+            © 2026 MERN Full Stack Tasks
+        </p>
+
+    </footer>
+
+</body>
+</html>

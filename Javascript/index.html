@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JAVA SCRIPT TASKS</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(120deg, #fff1eb, #ace0f9, #fbc2eb);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background animation */
+
+        .circle {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(2px);
+            opacity: 0.5;
+            animation: float 7s infinite ease-in-out alternate;
+            z-index: -1;
+        }
+
+        .circle1 {
+            width: 180px;
+            height: 180px;
+            background: #ff80ab;
+            top: 100px;
+            left: 5%;
+        }
+
+        .circle2 {
+            width: 220px;
+            height: 220px;
+            background: #ffb74d;
+            bottom: 30px;
+            right: 5%;
+            animation-delay: 2s;
+        }
+
+        .circle3 {
+            width: 120px;
+            height: 120px;
+            background: #9575cd;
+            top: 55%;
+            left: 45%;
+            animation-delay: 1s;
+        }
+
+        h1 {
+            text-align: center;
+            background: linear-gradient(90deg, #6a1b9a, #d81b60, #ef6c00);
+            color: white;
+            padding: 30px;
+            margin: 0;
+            letter-spacing: 3px;
+            animation: heading 2s ease infinite alternate;
+            box-shadow: 0 5px 20px #6a1b9a55;
+        }
+
+        .container {
+            width: 80%;
+            margin: 60px auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .day-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 28px;
+            border-radius: 20px;
+            border: 2px solid white;
+            box-shadow: 0 8px 25px #6a1b9a30;
+            animation: cardEntry 1s ease both;
+            transition: 0.5s;
+        }
+
+        .day-card:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .day-card:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .day-card:hover {
+            transform: translateY(-15px) rotate(1deg) scale(1.04);
+            box-shadow: 0 15px 35px #d81b6070;
+            border-color: #ec4899;
+        }
+
+        h2 {
+            text-align: center;
+            color: #8e24aa;
+            font-size: 25px;
+        }
+
+        .task {
+            display: block;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(90deg, #d81b60, #8e24aa);
+            color: white;
+            text-align: center;
+            padding: 13px;
+            margin-top: 15px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.4s;
+        }
+
+        /* Button shine animation */
+
+        .task::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: rgba(255,255,255,0.4);
+            transform: skewX(-25deg);
+            transition: 0.6s;
+        }
+
+        .task:hover::before {
+            left: 150%;
+        }
+
+        .task:hover {
+            background: linear-gradient(90deg, #ef6c00, #e91e63);
+            transform: scale(1.08);
+            box-shadow: 0 5px 20px #e91e6370;
+        }
+
+        /* Animations */
+
+        @keyframes float {
+            from {
+                transform: translateY(0) translateX(0);
+            }
+
+            to {
+                transform: translateY(-70px) translateX(40px);
+            }
+        }
+
+        @keyframes heading {
+            from {
+                letter-spacing: 3px;
+            }
+
+            to {
+                letter-spacing: 7px;
+            }
+        }
+
+        @keyframes cardEntry {
+            from {
+                opacity: 0;
+                transform: translateY(70px) scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @media(max-width: 768px) {
+            .container {
+                width: 90%;
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 500px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+    <div class="circle circle3"></div>
+
+    <h1>JAVA SCRIPT TASKS</h1>
+
+    <div class="container">
+
+        <div class="day-card">
+            <h2>DAY - 1</h2>
+
+            <a href="../Javascript/Day1/index.html" class="task">
+                Task - 1
+            </a>
+        </div>
+
+        <div class="day-card">
+            <h2>DAY - 2</h2>
+
+            <a href="../Javascript/Day2/index.html" class="task">
+                Task - 1
+            </a>
+        </div>
+
+        <div class="day-card">
+            <h2>DAY - 3</h2>
+
+            <a href="../Javascript/Day3/index.html" class="task">
+                Task - 1
+            </a>
+
+            <a href="../Javascript/Day3/Task2/index.html" class="task">
+                Task - 2
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

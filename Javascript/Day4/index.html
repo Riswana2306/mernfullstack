@@ -1,0 +1,117 @@
+<script> 
+// Task 1
+//     const arr =[3, 5, 9, 10, 12, 14];
+//     arr.forEach((num)=>{
+//         if(num%3===0){ 
+//          console.log(num);
+//         }
+//     })
+//     // Task 2
+//     const objarr =[{name:"React",price:20000},{name:"js",price:25000},{name:"node",price:36000},{name:"Html",price:13000},{name:"Css",price:25000}];
+//   const result = objarr.map((e) => e.name);
+
+// console.log(result);
+
+
+//     // Task 3
+
+//     const arrobj=[{name:"js",price:20000},{name:"html",price:25000},{name:"node",price:36000},{name:"react",price:13000}];
+
+//     const sum = arrobj.find((item)=>item.price>30000);
+//     console.log(sum);
+
+
+//     // Task 4
+
+//     const obj=[{name:"js",price:2000},{name:"html",price:6000},{name:"node",price:8000},{name:"react",price:4000}];
+
+//     const num = obj.filter((e)=>e.price <7000);
+
+//     console.log(num);
+
+
+//     // Task 5 
+
+//     const ojee=[{name:"js",price:2000},{name:"html",price:6000},{name:"node",price:8000},{name:"react",price:4000}];
+
+//     const data = ojee.reduce((a,c)=>a+c.price,0);
+    
+
+//     const total = data / ojee.length;
+
+//     console.log(total);
+
+
+    // Task 6
+     const first =[{name:"React",price:20000},{name:"js",price:25000},{name:"node",price:10000},{name:"Html",price:13000},{name:"Css",price:25000}];
+          // find
+     const second = first.find((e)=>e.price>=15000  && e.price <25000);
+     console.log(second);
+
+    //  / filter 
+    const third =first.filter((i)=>i.price<20000);
+    console.log(third)
+
+    // Task 7
+    // . Shopping Cart Bill
+
+    const cart = [
+    { name: "Keyboard", price: 800, quantity: 2 },
+    { name: "Mouse", price: 500, quantity: 0 },
+    { name: "Headset", price: 1200, quantity: 1 }
+];
+const cart1=cart.filter((e)=>{
+    return e.quantity >0;
+    
+})
+console.log(cart1)
+
+const cart2 =cart.map((a)=>{
+    return {
+        name : a.name,
+        apple:a.price*a.quantity
+
+    } 
+
+})
+console.log (cart2)
+
+const subtotal=cart.map((b)=>{
+    return b.price *b.quantity;
+})
+console.log(subtotal)
+
+
+const apple = cart.reduce((a, c) => {
+    return a + (c.price * c.quantity);
+}, 0);
+
+console.log(apple);
+
+
+
+// Task8
+const marks = [45, 60, 75];
+
+const updatedMarks = marks.map((mark) => {
+   return mark + 5;
+});
+
+console.log(updatedMarks);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>

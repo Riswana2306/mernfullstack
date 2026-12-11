@@ -77,7 +77,62 @@ result();
 //  console.log(orange);
 
 
-     
+
+// const one =()=>{
+// let  num=10;
+
+
+// const seconds=()=>{
+//     num++;
+//     console.log(num);
+
+
+// }
+
+// return seconds
+// }
+
+// const value=one()
+// value();
+
+
+// task 3  promises
+
+const check=(a)=>{
+
+
+
+const office = new Promise ((resolve,reject) => {
+
+    
+    if(a%2===0){
+        resolve ("Even Number")
+
+    }else{
+        reject("Odd Number")
+    }
+
+});
+
+office
+
+.then((only)=>{
+   
+    console.log(only)
+})
+.catch((error)=>{
+
+    console.log(error)
+})
+
+}
+
+check(12)
+check(9)
+
+const sla 
+
+
 
 
 

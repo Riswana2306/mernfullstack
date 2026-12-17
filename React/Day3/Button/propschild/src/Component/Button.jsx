@@ -13,5 +13,4 @@ const Button = ({ variant, children }) => {
     </>
   );
 };
-
 export default Button;

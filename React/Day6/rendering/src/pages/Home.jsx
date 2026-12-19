@@ -1,18 +1,23 @@
-const Home =()=>{
-const navigate=useNavigate()
-const handle=()=>{
-  navigate ("/product")
+import { useNavigate } from "react-router-dom"
+
+const Home = () => {
+
+    const navigate = useNavigate()
+
+    return (
+        <>
+            <h1>Home Page</h1>
+
+            <button onClick={() => navigate("/about")} style={{ margin: "10px", padding: "10px", cursor: "pointer" }}>
+                Next
+            </button>
+
+            <button onClick={() => navigate(-1)}
+                style={{ margin: "10px", padding: "10px", cursor: "pointer" }}>
+                Back
+            </button>
+        </>
+    )
 }
-    return(<>
-    
-    
-     <h1>
-        Welcome to Our Website
-     </h1>
 
-     <button onClick={handle}>Buy Now </button>
-    </>)
-
-
-}
-export default Home 
+export default Home

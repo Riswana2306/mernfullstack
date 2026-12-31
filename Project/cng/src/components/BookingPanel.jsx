@@ -78,7 +78,7 @@ export default function BookingPanel({
   t,
   lang,
 }) {
-  const { fuelRates, requestEmailOtp, verifyEmailOtp, setOutboxOpen } = useApp();
+  const { fuelRates, requestEmailOtp, verifyEmailOtp } = useApp();
   const rate = fuelRates[fuel] || fuelRates.CNG;
   const vehicleObj =
     VEHICLE_TYPES.find((v) => v.id === vehicleTypeId) || null;
@@ -89,7 +89,6 @@ export default function BookingPanel({
   const [otpSending, setOtpSending] = useState(false);
   const [otpMsg, setOtpMsg] = useState("");
   const [otpErr, setOtpErr] = useState("");
-  const [demoOtpHint, setDemoOtpHint] = useState(null);
   const [cooldown, setCooldown] = useState(0);
 
   useEffect(() => {
@@ -101,7 +100,6 @@ export default function BookingPanel({
   async function handleSendBookingOtp() {
     setOtpErr("");
     setOtpMsg("");
-    setDemoOtpHint(null);
     if (!validateEmail(email)) {
       setOtpErr("Enter a valid email address first.");
       return;
@@ -119,12 +117,7 @@ export default function BookingPanel({
     }
     setOtpSent(true);
     setCooldown(25);
-    if (res.demoOtp) {
-      setDemoOtpHint(res.demoOtp);
-      setOtpMsg("Demo OTP generated (EmailJS not configured yet).");
-    } else {
-      setOtpMsg(`OTP sent to ${email}! Check your inbox.`);
-    }
+    setOtpMsg(`OTP sent to ${email}! Check your inbox.`);
   }
 
   function handleVerifyBookingOtp() {
@@ -140,7 +133,6 @@ export default function BookingPanel({
     }
     setEmailVerified(true);
     setOtpSent(false);
-    setDemoOtpHint(null);
     setOtpInput("");
     setOtpMsg("Email verified! 1-hour slot reminder enabled.");
   }
@@ -530,21 +522,6 @@ export default function BookingPanel({
             Automatic reminder email is scheduled <strong>1 hour before</strong> your slot!
           </span>
         </div>
-
-        {demoOtpHint && (
-          <div className="otp-demo-inline">
-            <span>
-              Demo OTP: <strong>{demoOtpHint}</strong>
-            </span>
-            <button
-              type="button"
-              className="btn-link-inline"
-              onClick={() => setOutboxOpen(true)}
-            >
-              Open Outbox
-            </button>
-          </div>
-        )}
 
         {otpSent && !emailVerified && (
           <div className="promo-row" style={{ marginTop: 8 }}>

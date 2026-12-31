@@ -60,7 +60,6 @@ export default function RegisterPage() {
   async function handleSendOtp() {
     setError("");
     setInfo("");
-    setDemoOtpHint(null);
     if (!validateEmail(email)) {
       setError("Enter a valid email address first.");
       return;
@@ -78,12 +77,7 @@ export default function RegisterPage() {
     }
     setOtpSent(true);
     setCooldown(25);
-    if (res.demoOtp) {
-      setDemoOtpHint(res.demoOtp);
-      setInfo("Demo OTP created (add EmailJS keys in Admin for real inbox delivery).");
-    } else {
-      setInfo(`6-digit OTP sent to ${email}!`);
-    }
+    setInfo(`6-digit OTP sent to ${email}! Please check your email.`);
   }
 
   function handleVerifyOtp() {
@@ -99,7 +93,6 @@ export default function RegisterPage() {
     }
     setEmailVerified(true);
     setOtpSent(false);
-    setDemoOtpHint(null);
     setInfo("Email verified successfully!");
   }
 
@@ -249,21 +242,6 @@ export default function RegisterPage() {
                 )}
               </div>
             </div>
-
-            {demoOtpHint && (
-              <div className="otp-demo-inline">
-                <span>
-                  Demo OTP: <strong>{demoOtpHint}</strong>
-                </span>
-                <button
-                  type="button"
-                  className="btn-link-inline"
-                  onClick={() => setOutboxOpen(true)}
-                >
-                  Open Outbox
-                </button>
-              </div>
-            )}
 
             {otpSent && !emailVerified && (
               <div className="promo-row" style={{ marginTop: 8 }}>

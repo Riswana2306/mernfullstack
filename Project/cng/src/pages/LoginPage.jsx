@@ -19,12 +19,10 @@ export default function LoginPage() {
   const {
     currentUser,
     isAdmin,
-    adminCreds,
     loginUnified,
     loginUserWithEmail,
     requestEmailOtp,
     verifyEmailOtp,
-    setOutboxOpen,
   } = useApp();
   const navigate = useNavigate();
 
@@ -36,7 +34,6 @@ export default function LoginPage() {
   const [otpEmail, setOtpEmail] = useState("");
   const [otpCode, setOtpCode] = useState("");
   const [otpSent, setOtpSent] = useState(false);
-  const [demoOtpHint, setDemoOtpHint] = useState(null);
   const [cooldown, setCooldown] = useState(0);
 
   const [submitting, setSubmitting] = useState(false);
@@ -69,6 +66,7 @@ export default function LoginPage() {
     setSubmitting(false);
     if (!res.ok) {
       setError(res.error);
+      window.alert(res.error);
       return;
     }
     if (res.role === "admin") {
@@ -81,7 +79,6 @@ export default function LoginPage() {
   async function handleSendOtp() {
     setError("");
     setInfo("");
-    setDemoOtpHint(null);
     if (!validateEmail(otpEmail)) {
       setError("Enter a valid registered email address.");
       return;
@@ -98,12 +95,7 @@ export default function LoginPage() {
     }
     setOtpSent(true);
     setCooldown(25);
-    if (res.demoOtp) {
-      setDemoOtpHint(res.demoOtp);
-      setInfo("Demo OTP created (EmailJS not configured yet).");
-    } else {
-      setInfo(`6-digit OTP sent to ${otpEmail}!`);
-    }
+    setInfo(`6-digit OTP sent to ${otpEmail}! Please check your email.`);
   }
 
   function handleOtpLogin(e) {
@@ -201,22 +193,6 @@ export default function LoginPage() {
               </div>
             </div>
 
-            {adminCreds?.isDefault && (
-              <div
-                style={{
-                  background: "#f8fafc",
-                  border: "1px dashed #cbd5e1",
-                  borderRadius: 10,
-                  padding: "8px 12px",
-                  fontSize: 12,
-                  color: "#475569",
-                  marginBottom: 12,
-                }}
-              >
-                Demo Admin: <strong>admin@quickfuel.in</strong> / <strong>admin123</strong>
-              </div>
-            )}
-
             {error && <div className="error-banner">{error}</div>}
 
             <button
@@ -255,21 +231,6 @@ export default function LoginPage() {
                 </button>
               </div>
             </div>
-
-            {demoOtpHint && (
-              <div className="otp-demo-inline" style={{ marginBottom: 12 }}>
-                <span>
-                  Demo OTP: <strong>{demoOtpHint}</strong>
-                </span>
-                <button
-                  type="button"
-                  className="btn-link-inline"
-                  onClick={() => setOutboxOpen(true)}
-                >
-                  Open Outbox
-                </button>
-              </div>
-            )}
 
             {otpSent && (
               <div className="field">

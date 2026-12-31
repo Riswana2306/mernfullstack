@@ -51,7 +51,7 @@ const STORAGE_KEYS = {
 };
 
 const DEFAULT_MERCHANT_ACCOUNT = {
-  upiId: "",
+  upiId: "riswanabarvin090-2@okicici",
   payeeName: "QuickFuel Chennai",
   accountHolder: "",
   bankName: "",
@@ -118,10 +118,14 @@ export function AppProvider({ children }) {
   );
 
   // Linked Owner / Merchant Bank & UPI Account
-  const [merchantAccount, setMerchantAccount] = useState(() => ({
-    ...DEFAULT_MERCHANT_ACCOUNT,
-    ...readJSON(STORAGE_KEYS.merchant, {}),
-  }));
+  const [merchantAccount, setMerchantAccount] = useState(() => {
+    const saved = readJSON(STORAGE_KEYS.merchant, {});
+    return {
+      ...DEFAULT_MERCHANT_ACCOUNT,
+      ...saved,
+      upiId: saved?.upiId?.trim() || DEFAULT_MERCHANT_ACCOUNT.upiId,
+    };
+  });
 
   // EmailJS & Logs
   const [emailConfig, setEmailConfig] = useState(() => ({
